@@ -191,3 +191,20 @@ node --test test/local.test.mjs test/client-local.test.mjs test/bailian.test.mjs
 - 展示名称由「DeepSeek 用量 / DeepSeek Usage」改为「账户额度 / Account Quota」（同步 `locale/zh.json`、`locale/en.json`、`lib/client.js` 设置项文案与 README）。
 - 保留 `LICENSE` 原作者版权声明及 `package.json` 的 `forkOf` 字段，并在 README 与本文件中明确标注基于 `dougen/dsh-deepseek-usage`（MIT）修改。
 - 保留 `cordis.patch.yml` 条目 id `deepseek-usage` 与 `/api/deepseek-usage*` 路由路径，避免破坏既有配置。
+
+## 0.25.0：合并上游 `v0.24.0`–`v0.25.0`（OAuth 代理 + DSH `0.4.0-rc.1` 兼容）与 `doubao-mac` / Codex 订阅自动读取
+
+- **同步上游 `dougen/dsh-deepseek-usage` `v0.25.0`（`7899b48`）**：
+  - 新增 `lib/proxy.js`、`lib/codex-subscription.js` 与 `dependencies.undici: "8.12.4"`。
+  - 为 `anthropic` / `openai-codex` 增加 `proxyRef`（`DSH_USAGE_CLAUDE_PROXY` / `DSH_USAGE_CODEX_PROXY`），只接受 `http://` / `https://`；代理配置无效或连接失败时 fail-closed 不回退直连。
+  - 新增 `POST /api/deepseek-usage/proxy`（仅本机来源校验，保存/清除前经凭据服务，响应只回传脱敏地址）。
+  - `/api/deepseek-usage/accounts` 始终列出 `anthropic` 与 `openai-codex` 及脱敏 `proxy` 状态，方便预填代理。
+  - 设置页保留手动令牌与账号 ID 输入框，在其下方新增 OAuth 用量代理输入、脱敏回显与保存/清除按钮。
+  - `peerDependencies` 新增 `^0.4.0-rc.1`；设置跳转优先走 DSH `0.4` 公开的 `settingsNavigation` 服务，旧宿主回退 `settingsShellOf`。
+- **OpenAI Codex 自动复用 `dsh-codex-subscription`**：
+  - `resolveCodexOAuth` 按「手动 `DSH_USAGE_CODEX_OAUTH_TOKEN` 优先 → `dsh-codex-subscription` 多账号凭据库 `activeId`（并复用其按账号主/备代理与默认代理） → 旧版单账号引用」顺序解析，永不回传令牌原文。
+- **新增 `doubao-mac`（`dsh-connect-doubao-mac`）本地额度读数**：
+  - `lib/local.js` 新增 `readDoubaoMacAccount`，只读解析 `~/.dsh/dsh-connect-doubao-mac-quota.json` 与 `~/.dsh/dsh-connect-doubao-mac-points-ledger.json`，统计剩余/总积分及今日/7 天已用。
+- **测试**：
+  - 新增 `test/proxy.test.mjs`、`test/codex-subscription.test.mjs`、`test/codex-subscription-oauth.test.mjs`、`test/doubao-mac.test.mjs`。
+  - 注：`undici@8.12.4` 依赖 `zlib.createZstdDecompress`，运行 `node --test` 需 Node `>=22.19` / `>=23.8` / `24.x`（如 DSH 自带 Node 24 运行时）。

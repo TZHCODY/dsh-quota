@@ -1,7 +1,7 @@
 {
   "name": "@tzhcody/dsh-quota",
-  "version": "0.24.0",
-  "description": "A DeepSeek Harness multi-provider quota & usage sidebar plugin (based on @dougen/dsh-deepseek-usage): balance, subscription windows, local credits (Doubao Dock / WorkBuddy / Antigravity), Qwen/Bailian Token Plan CLI, unlimited self-hosted models, all-quotas popover, stale-reading fallback with click-to-refresh, per-conversation model following, provider mappings, OAuth tokens, and unit prices.",
+  "version": "0.25.0",
+  "description": "A DeepSeek Harness multi-provider quota & usage sidebar plugin (based on @dougen/dsh-deepseek-usage): balance, subscription windows, local credits (Doubao macOS / Doubao Dock / WorkBuddy / Antigravity), Qwen/Bailian Token Plan CLI, unlimited self-hosted models, per-provider OAuth usage proxies with dsh-codex-subscription reuse, all-quotas popover, stale-reading fallback with click-to-refresh, per-conversation model following, provider mappings, OAuth tokens, and unit prices.",
   "type": "module",
   "main": "lib/index.js",
   "icon": "./icon.svg",
@@ -45,9 +45,12 @@
     }
   },
   "peerDependencies": {
-    "@deepseek-ai/dsh-credentials": "^0.1.0-rc.6 || ^0.2.0-rc.1 || ^0.2.1-rc.2 || ^0.3.0-rc.1",
-    "@deepseek-ai/dsh-host-webserver": "^0.1.0-rc.6 || ^0.2.0-rc.1 || ^0.2.1-rc.2 || ^0.3.0-rc.1",
+    "@deepseek-ai/dsh-credentials": "^0.1.0-rc.6 || ^0.2.0-rc.1 || ^0.2.1-rc.2 || ^0.3.0-rc.1 || ^0.4.0-rc.1",
+    "@deepseek-ai/dsh-host-webserver": "^0.1.0-rc.6 || ^0.2.0-rc.1 || ^0.2.1-rc.2 || ^0.3.0-rc.1 || ^0.4.0-rc.1",
     "@deepseek-ai/schemastery": "^3.18.0"
+  },
+  "dependencies": {
+    "undici": "8.12.4"
   },
   "keywords": [
     "dsh",
